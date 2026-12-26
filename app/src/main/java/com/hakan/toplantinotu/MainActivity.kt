@@ -2,7 +2,7 @@ package com.hakan.toplantinotu
 
 import android.Manifest
 import android.app.Activity
-import android.content.ActivityNotFoundException
+import android.app.AlertDialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
@@ -25,9 +25,9 @@ import java.io.File
 
 /**
  * Sadeleştirilmiş akış:
- * Uygulamayı aç -> kayıt kendiliğinden başlar -> DURDUR -> Deepgram metni çıkarır
- * -> ChatGPT uygulaması talimat + metinle açılır -> sen sadece gönder'e basarsın.
- * Not ChatGPT sohbetinde görünür; metin ayrıca panoya kopyalanır.
+ * Uygulamayı aç -> KAYDET -> DURDUR -> Deepgram metni çıkarır
+ * -> seçilen yapay zekâ talimat + metinle açılır -> sen sadece gönder'e basarsın.
+ * Not o uygulamanın sohbetinde görünür; metin ayrıca panoya kopyalanır.
  */
 class MainActivity : Activity() {
 
@@ -39,7 +39,7 @@ class MainActivity : Activity() {
     private lateinit var recordBtn: Button
     private lateinit var timerTv: TextView
     private lateinit var statusTv: TextView
-    private lateinit var chatGptBtn: Button
+    private lateinit var aiBtn: Button
     private lateinit var retryBtn: Button
 
     private val handler = Handler(Looper.getMainLooper())
@@ -55,15 +55,13 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (!Prefs.ready(this)) {
-            startActivity(Intent(this, SetupActivity::class.java))
+            startActivity(Intent(this, WizardActivity::class.java))
             finish()
             return
         }
         setContentView(buildUi())
         RecordService.onFinished = { file -> runOnUiThread { onRecordingFinished(file) } }
         loadLatest()
-        val fromNotification = intent?.getBooleanExtra(EXTRA_FROM_NOTIFICATION, false) == true
-        if (savedInstanceState == null && !fromNotification && !RecordService.isRecording) startRecording()
     }
 
     override fun onResume() {
@@ -96,7 +94,7 @@ class MainActivity : Activity() {
             return
         }
         startForegroundService(Intent(this, RecordService::class.java).setAction(RecordService.ACTION_START))
-        chatGptBtn.visibility = View.GONE
+        aiBtn.visibility = View.GONE
         retryBtn.visibility = View.GONE
         statusTv.text = "Kayıt sürüyor 🎙️\nEkranı kilitleyebilirsin."
         handler.postDelayed({ refreshUi() }, 300)
@@ -140,7 +138,7 @@ class MainActivity : Activity() {
         processing = true
         lastAudio = audio
         retryBtn.visibility = View.GONE
-        chatGptBtn.visibility = View.GONE
+        aiBtn.visibility = View.GONE
         statusTv.text = "Yazıya dökülüyor… ⏳"
         Thread {
             try {
@@ -150,13 +148,13 @@ class MainActivity : Activity() {
                 if (transcript.isBlank()) throw RuntimeException("Kayıtta konuşma bulunamadı.")
                 runOnUiThread {
                     lastTranscript = transcript
-                    chatGptBtn.visibility = View.VISIBLE
-                    statusTv.text = "Metin hazır ✅\nChatGPT açılıyor, sadece gönder'e bas."
-                    if (resumed) shareToChatGpt()
+                    aiBtn.visibility = View.VISIBLE
+                    statusTv.text = "Yazı hazır ✅\n${ai().title} açılıyor. Orada gönder işaretine bas."
+                    if (resumed) shareToAi()
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    statusTv.text = "Hata: ${e.message}\nKayıt telefonda duruyor."
+                    statusTv.text = "${friendly(e)}\n\nMerak etme, kaydın telefonda duruyor."
                     retryBtn.visibility = View.VISIBLE
                 }
             } finally {
@@ -165,8 +163,8 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    /** Metni hazır talimatla ChatGPT uygulamasına verir. */
-    private fun shareToChatGpt() {
+    /** Metni hazır talimatla seçilen yapay zekâ uygulamasına verir. */
+    private fun shareToAi() {
         val audio = lastAudio ?: return
         if (lastTranscript.isBlank()) return
         val date = dateLabel(audio)
@@ -178,19 +176,44 @@ class MainActivity : Activity() {
             |TAM METİN:
             |$lastTranscript
         """.trimMargin()
-        val intent = Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"
-            putExtra(Intent.EXTRA_TEXT, text)
-            setPackage("com.openai.chatgpt")
-        }
-        // Yedek: ChatGPT metni kutuya koymazsa elle yapıştırılabilir.
+        // Yedek: metin her durumda panoya da kopyalanır.
         getSystemService(ClipboardManager::class.java)
             .setPrimaryClip(ClipData.newPlainText("Toplantı metni", text))
+        val ai = ai()
+        if (!ai.installed(this)) {
+            AlertDialog.Builder(this).setTitle("${ai.title} telefonunda yok")
+                .setMessage("Önce ${ai.title} uygulamasını kur. Sonra buraya dönüp ${ai.title} düğmesine bas.")
+                .setPositiveButton("Play Store'u aç") { _, _ -> ai.openStore(this) }
+                .setNegativeButton("Vazgeç", null).show()
+            return
+        }
         try {
-            startActivity(intent)
-        } catch (e: ActivityNotFoundException) {
-            intent.setPackage(null)
-            startActivity(Intent.createChooser(intent, "Paylaş"))
+            ai.shareIntent(this, text)?.let { startActivity(it); return }
+        } catch (_: Exception) { }
+        AlertDialog.Builder(this).setTitle("Yazıyı sen yapıştıracaksın")
+            .setMessage("1. ${ai.title} açılacak.\n2. Yazı kutusuna parmağını basılı tut.\n3. Yapıştır'a bas.\n4. Gönder işaretine bas.")
+            .setPositiveButton("Tamam, aç") { _, _ -> ai.open(this) }.show()
+    }
+
+    private fun ai() = Prefs.ai(this) ?: Ai.CHATGPT
+
+    private fun wizard(a: Adim) =
+        startActivity(Intent(this, WizardActivity::class.java).putExtra(WizardActivity.EXTRA_ADIM, a.ordinal))
+
+    private fun settings() {
+        AlertDialog.Builder(this).setTitle("Ayarlar")
+            .setItems(arrayOf("Yapay zekâyı değiştir (şimdi: ${ai().title})", "Deepgram anahtarını yenile")) { _, i ->
+                wizard(if (i == 0) Adim.AI_SEC else Adim.DG_MENU)
+            }.setNegativeButton("Kapat", null).show()
+    }
+
+    private fun friendly(e: Exception): String {
+        val m = e.message.orEmpty()
+        return when {
+            "HTTP 401" in m || "HTTP 403" in m -> "Deepgram anahtarın çalışmıyor.\nAyarlar'a bas, anahtarını yenile."
+            "HTTP 402" in m -> "Deepgram'daki ücretsiz hakkın bitmiş."
+            e is java.io.IOException -> "İnternete ulaşamadım.\nBağlantını kontrol et, sonra tekrar dene."
+            else -> m
         }
     }
 
@@ -202,7 +225,7 @@ class MainActivity : Activity() {
         val t = transcriptFile(latest)
         if (t.exists()) {
             lastTranscript = t.readText()
-            chatGptBtn.visibility = View.VISIBLE
+            aiBtn.visibility = View.VISIBLE
             if (showStatus) statusTv.text = "Son toplantı: ${dateLabel(latest)}"
         } else {
             retryBtn.visibility = View.VISIBLE
@@ -255,10 +278,10 @@ class MainActivity : Activity() {
             setTextColor(Color.parseColor("#CFD8DC"))
             gravity = Gravity.CENTER
         }
-        chatGptBtn = Button(this).apply {
-            text = "💬 Son toplantıyı tekrar ChatGPT'ye gönder"
+        aiBtn = Button(this).apply {
+            text = "💬 Son toplantıyı yapay zekâya gönder"
             visibility = View.GONE
-            setOnClickListener { shareToChatGpt() }
+            setOnClickListener { shareToAi() }
         }
         retryBtn = Button(this).apply {
             text = "🔁 Tekrar yazıya dök"
@@ -268,11 +291,11 @@ class MainActivity : Activity() {
         root.addView(recordBtn, LinearLayout.LayoutParams(dp(260), dp(260)))
         root.addView(timerTv, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(24) })
         root.addView(statusTv, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(12) })
-        root.addView(chatGptBtn, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(32) })
+        root.addView(aiBtn, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(32) })
         root.addView(retryBtn, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         root.addView(Button(this).apply {
             text = "⚙️ Ayarlar"
-            setOnClickListener { startActivity(Intent(this@MainActivity, SetupActivity::class.java)) }
+            setOnClickListener { settings() }
         }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         handler.post { refreshUi() }
         return root

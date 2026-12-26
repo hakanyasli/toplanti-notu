@@ -29,6 +29,20 @@ object Api {
         return (para.ifBlank { alt.optString("transcript") }).trim()
     }
 
+    /** Anahtar geçerli mi? Yalnızca Deepgram "tanımıyorum" derse false; bağlantı hatası istisna fırlatır. */
+    fun keyWorks(key: String): Boolean {
+        val conn = (URL("https://api.deepgram.com/v1/auth/token").openConnection() as HttpURLConnection).apply {
+            connectTimeout = 15_000
+            readTimeout = 15_000
+            setRequestProperty("Authorization", "Token $key")
+        }
+        val code = conn.responseCode
+        val body = conn.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
+        conn.disconnect()
+        if (code >= 500) throw RuntimeException("HTTP $code")
+        return !(code == 401 && !body.contains("INSUFFICIENT_PERMISSIONS"))
+    }
+
     private fun readBody(conn: HttpURLConnection): String {
         val code = conn.responseCode
         val stream = if (code in 200..299) conn.inputStream else conn.errorStream
