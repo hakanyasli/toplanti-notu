@@ -1,0 +1,62 @@
+12-26 08:52:38.222   485   508 I ActivityTaskManager: Displayed com.hakan.toplantinotu/.WizardActivity: +845ms
+12-26 08:52:38.264  2191  2191 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.hakan.toplantinotu fieldId=-1 fieldName=null extras=null}, false)
+12-26 08:52:38.640   485  2853 D CoreBackPreview: Window{8f7082f u0 Splash Screen com.hakan.toplantinotu EXITING}: Setting back callback null
+12-26 08:52:38.640   485  3494 W InputManager-JNI: Input channel object '8f7082f Splash Screen com.hakan.toplantinotu (client)' was disposed without first being removed with the input manager!
+12-26 08:52:40.305  7767  7767 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 08:52:40.311  7767  7767 I AndroidRuntime: Using default boot image
+12-26 08:52:40.311  7767  7767 I AndroidRuntime: Leaving lock profiling enabled
+12-26 08:52:40.422  7767  7767 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 08:52:41.440  7767  7767 D AndroidRuntime: Shutting down VM
+12-26 08:52:42.327   485  2325 I ActivityTaskManager: START u0 {flg=0x4000000 cmp=com.hakan.toplantinotu/.MainActivity} from uid 10174
+12-26 08:52:42.355   485  2325 I ActivityTaskManager: START u0 {cmp=com.hakan.toplantinotu/.WizardActivity} from uid 10174
+12-26 08:52:42.383   485  2801 D CoreBackPreview: Window{8ba8697 u0 com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6e2206d, mPriority=0}
+12-26 08:52:42.431   485   508 I ActivityTaskManager: Displayed com.hakan.toplantinotu/.WizardActivity: +103ms
+12-26 08:52:42.456  2191  2191 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.hakan.toplantinotu fieldId=-1 fieldName=null extras=null}, false)
+12-26 08:52:42.554   485   944 D CoreBackPreview: Window{c4f64f7 u0 com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity}: Setting back callback null
+12-26 08:52:42.554   485  2801 W InputManager-JNI: Input channel object 'c4f64f7 com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:52:44.592   485  2325 I ActivityManager: Force stopping com.hakan.toplantinotu appid=10174 user=0: from pid 7802
+12-26 08:52:44.595   485  2325 I ActivityManager: Killing 7702:com.hakan.toplantinotu/u0a174 (adj 0): stop com.hakan.toplantinotu due to from pid 7802
+12-26 08:52:44.597   485  2325 W ActivityTaskManager: Force removing ActivityRecord{ba04ed8 u0 com.hakan.toplantinotu/.WizardActivity} t11 f}}: app died, no saved state
+12-26 08:52:44.599   485  2325 W InputManager-JNI: Input channel object '8ba8697 com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:52:44.629   485  2853 V ActivityManager: Got obituary of 7702:com.hakan.toplantinotu
+12-26 08:52:44.637   985   985 D CarrierSvcBindHelper: onHandleForceStop: [com.hakan.toplantinotu]
+12-26 08:52:44.754   485  2216 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.hakan.toplantinotu/.MainActivity} from uid 0
+12-26 08:52:44.790   485  2853 D CoreBackPreview: Window{f435362 u0 Splash Screen com.hakan.toplantinotu}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6cb054f, mPriority=0}
+12-26 08:52:44.794   485   520 I ActivityManager: Start proc 7817:com.hakan.toplantinotu/u0a174 for next-top-activity {com.hakan.toplantinotu/com.hakan.toplantinotu.MainActivity}
+12-26 08:52:44.827  7817  7817 I an.toplantinotu: Late-enabling -Xcheck:jni
+12-26 08:52:44.958  7817  7817 I an.toplantinotu: Using CollectorTypeCC GC.
+12-26 08:52:44.959  7817  7817 W an.toplantinotu: Unexpected CPU variant for x86: x86_64.
+12-26 08:52:44.959  7817  7817 W an.toplantinotu: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-26 08:52:45.028  7817  7817 W ziparchive: Unable to open '/data/app/~~odVIgBDY_Ab6WXWiSH2sSA==/com.hakan.toplantinotu--uzU-imCup3t0c5Lo688oA==/base.dm': No such file or directory
+12-26 08:52:45.028  7817  7817 W ziparchive: Unable to open '/data/app/~~odVIgBDY_Ab6WXWiSH2sSA==/com.hakan.toplantinotu--uzU-imCup3t0c5Lo688oA==/base.dm': No such file or directory
+12-26 08:52:45.046  7817  7817 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~odVIgBDY_Ab6WXWiSH2sSA==/com.hakan.toplantinotu--uzU-imCup3t0c5Lo688oA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~odVIgBDY_Ab6WXWiSH2sSA==/com.hakan.toplantinotu--uzU-imCup3t0c5Lo688oA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.hakan.toplantinotu
+12-26 08:52:45.051  7817  7817 V GraphicsEnvironment: ANGLE Developer option for 'com.hakan.toplantinotu' set to: 'default'
+12-26 08:52:45.051  7817  7817 V GraphicsEnvironment: ANGLE GameManagerService for com.hakan.toplantinotu: false
+12-26 08:52:45.092   485  1892 D CoreBackPreview: Window{987a2d1 u0 com.hakan.toplantinotu/com.hakan.toplantinotu.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eb19837, mPriority=0}
+12-26 08:52:45.585   485   508 W ziparchive: Unable to open '/data/app/~~odVIgBDY_Ab6WXWiSH2sSA==/com.hakan.toplantinotu--uzU-imCup3t0c5Lo688oA==/base.dm': No such file or directory
+12-26 08:52:45.589   485   508 I ActivityTaskManager: Displayed com.hakan.toplantinotu/.MainActivity: +824ms
+12-26 08:52:45.701  2191  2191 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.hakan.toplantinotu fieldId=-1 fieldName=null extras=null}, false)
+12-26 08:52:46.000   485  2216 W InputManager-JNI: Input channel object 'f435362 Splash Screen com.hakan.toplantinotu (client)' was disposed without first being removed with the input manager!
+12-26 08:53:01.159  7817  7826 I an.toplantinotu: Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
+12-26 08:53:12.696  7972  7972 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 08:53:12.702  7972  7972 I AndroidRuntime: Using default boot image
+12-26 08:53:12.702  7972  7972 I AndroidRuntime: Leaving lock profiling enabled
+12-26 08:53:12.819  7972  7972 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 08:53:13.849  7972  7972 D AndroidRuntime: Shutting down VM
+12-26 08:53:14.868   485  2324 D CoreBackPreview: Window{264da34 u0 com.hakan.toplantinotu/com.hakan.toplantinotu.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c8f65a0, mPriority=0}
+12-26 08:53:17.092   485  2516 D CoreBackPreview: Window{264da34 u0 com.hakan.toplantinotu/com.hakan.toplantinotu.MainActivity}: Setting back callback null
+12-26 08:53:17.095   485  2516 W InputManager-JNI: Input channel object '264da34 com.hakan.toplantinotu/com.hakan.toplantinotu.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:53:17.127   485  2324 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.hakan.toplantinotu/.WizardActivity (has extras)} from uid 0
+12-26 08:53:17.145  2191  2191 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.hakan.toplantinotu fieldId=-1 fieldName=null extras=null}, false)
+12-26 08:53:17.183   485  2325 D CoreBackPreview: Window{a2bb08a u0 com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@34e8318, mPriority=0}
+12-26 08:53:17.262   485   508 I ActivityTaskManager: Displayed com.hakan.toplantinotu/.WizardActivity: +133ms
+12-26 08:53:17.322  2191  2191 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.hakan.toplantinotu fieldId=-1 fieldName=null extras=null}, false)
+12-26 08:53:18.342  2191  2191 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.hakan.toplantinotu fieldId=-1 fieldName=null extras=null}, true)
+12-26 08:53:18.404   485  1892 D CoreBackPreview: Window{a2bb08a u0 com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity}: Setting back callback null
+12-26 08:53:18.409   485   929 W InputManager-JNI: Input channel object 'a2bb08a com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:53:18.451   485   833 D CoreBackPreview: Window{63e924 u0 com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7de5e42, mPriority=0}
+12-26 08:53:18.506   485   833 I WindowManager: finishDrawing of relaunch: Window{63e924 u0 com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity} 112ms
+12-26 08:53:18.533  7817  7826 I an.toplantinotu: Compiler allocated 4160KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+12-26 08:53:18.830  2191  2191 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.hakan.toplantinotu fieldId=-1 fieldName=null extras=null}, false)
+package:com.android.chrome
+package:com.google.android.googlequicksearchbox
