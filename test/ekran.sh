@@ -3,7 +3,7 @@
 set -x
 P=com.hakan.toplantinotu; O=cikti; mkdir -p $O
 shot(){ adb exec-out screencap -p > $O/$1.png; }
-adb root; sleep 4; adb wait-for-device
+adb root; sleep 4; timeout 60 adb wait-for-device
 adb shell wm size 1080x2400; adb shell wm density 420
 adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0
 adb install -r app/build/outputs/apk/debug/app-debug.apk

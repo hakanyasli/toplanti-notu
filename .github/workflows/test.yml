@@ -7,10 +7,9 @@ permissions:
 jobs:
   dene:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 1
       matrix:
         api: [30, 33]
     steps:
@@ -20,21 +19,23 @@ jobs:
       - run: bash ./gradlew assembleDebug --no-daemon 2>&1 | tee derleme.txt; exit ${PIPESTATUS[0]}
         shell: bash
       - name: Emulator
+        timeout-minutes: 16
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
           export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
           IMG="system-images;android-${{ matrix.api }};google_apis;x86_64"
           yes | sdkmanager "$IMG" emulator platform-tools >/dev/null
-          echo no | avdmanager create avd -n t -k "$IMG" --force
+          date; echo no | avdmanager create avd -n t -k "$IMG" --force; emulator -list-avds
           emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 4096 -prop persist.sys.locale=tr-TR >emu.txt 2>&1 &
-          adb wait-for-device
+          timeout 120 adb wait-for-device || { cat emu.txt; exit 1; }
           timeout 400 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 4; done'; sleep 20
-          timeout 900 bash test/ekran.sh || true
+          date; timeout -k 5 600 bash test/ekran.sh > betik.txt 2>&1 || true; date
       - name: Goruntuleri kaydet
         if: always()
         run: |
-          mkdir -p /tmp/g/api${{ matrix.api }}; cp -r cikti/* derleme.txt /tmp/g/api${{ matrix.api }}/ || true
+          mkdir -p /tmp/g/api${{ matrix.api }}; cp -r cikti/* derleme.txt emu.txt betik.txt /tmp/g/api${{ matrix.api }}/ || true
           cd /tmp/g && git init -q -b deneme-cikti-${{ matrix.api }} && git add -A
           git -c user.name=test -c user.email=test@example.com commit -qm cikti
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" deneme-cikti-${{ matrix.api }}
