@@ -1,0 +1,62 @@
+12-26 08:51:34.899  6736  6736 I AndroidRuntime: Leaving lock profiling enabled
+12-26 08:51:34.952  6736  6736 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 08:51:34.955  6736  6736 D AndroidRuntime: Shutting down VM
+12-26 08:51:38.598   501  1854 I ActivityManager: Force stopping com.hakan.toplantinotu appid=10167 user=0: from pid 6769
+12-26 08:51:38.599   501  1854 I ActivityManager: Killing 5636:com.hakan.toplantinotu/u0a167 (adj 0): stop com.hakan.toplantinotu due to from pid 6769
+12-26 08:51:38.601   501  1854 W ActivityTaskManager: Force removing ActivityRecord{e159f36 u0 com.hakan.toplantinotu/.WizardActivity t10 f}}: app died, no saved state
+12-26 08:51:38.653   501  1729 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.hakan.toplantinotu/.WizardActivity (has extras)} from uid 0
+12-26 08:51:38.677   501   542 I ActivityManager: Start proc 6782:com.hakan.toplantinotu/u0a167 for pre-top-activity {com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity}
+12-26 08:51:39.228   501   540 D ArtManagerInternalImpl: /data/misc/iorapd/com.hakan.toplantinotu/6/com.hakan.toplantinotu.WizardActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 08:51:39.241   501   540 I ActivityTaskManager: Displayed com.hakan.toplantinotu/.WizardActivity: +572ms
+12-26 08:51:41.274  6844  6844 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 08:51:41.276  6844  6844 I AndroidRuntime: Using default boot image
+12-26 08:51:41.276  6844  6844 I AndroidRuntime: Leaving lock profiling enabled
+12-26 08:51:41.329  6844  6844 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 08:51:42.349  6844  6844 D AndroidRuntime: Shutting down VM
+12-26 08:51:42.829  6863  6863 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 08:51:42.831  6863  6863 I AndroidRuntime: Using default boot image
+12-26 08:51:42.831  6863  6863 I AndroidRuntime: Leaving lock profiling enabled
+12-26 08:51:42.883  6863  6863 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 08:51:42.888  6863  6863 D AndroidRuntime: Shutting down VM
+12-26 08:51:42.889   501  5619 I ActivityTaskManager: START u0 {flg=0x4000000 cmp=com.hakan.toplantinotu/.MainActivity} from uid 10167
+12-26 08:51:42.898   501  5619 I ActivityTaskManager: START u0 {cmp=com.hakan.toplantinotu/.WizardActivity} from uid 10167
+12-26 08:51:42.945   501   540 I ActivityTaskManager: Displayed com.hakan.toplantinotu/.WizardActivity: +55ms
+12-26 08:51:43.660   441  6778 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.hakan.toplantinotu/6/com.hakan.toplantinotu.WizardActivity/raw_traces/1798275103659908646.perfetto_trace.pb
+12-26 08:51:45.444   501  1729 I ActivityManager: Force stopping com.hakan.toplantinotu appid=10167 user=0: from pid 6890
+12-26 08:51:45.444   501  1729 I ActivityManager: Killing 6782:com.hakan.toplantinotu/u0a167 (adj 0): stop com.hakan.toplantinotu due to from pid 6890
+12-26 08:51:45.446   501  1729 W ActivityTaskManager: Force removing ActivityRecord{40538c6 u0 com.hakan.toplantinotu/.WizardActivity t11 f}}: app died, no saved state
+12-26 08:51:45.508   501  5619 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.hakan.toplantinotu/.MainActivity} from uid 0
+12-26 08:51:45.549   501   542 I ActivityManager: Start proc 6905:com.hakan.toplantinotu/u0a167 for pre-top-activity {com.hakan.toplantinotu/com.hakan.toplantinotu.MainActivity}
+12-26 08:51:45.949   501   540 D ArtManagerInternalImpl: /data/misc/iorapd/com.hakan.toplantinotu/6/com.hakan.toplantinotu.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-26 08:51:45.955   501   540 I ActivityTaskManager: Displayed com.hakan.toplantinotu/.MainActivity: +439ms
+12-26 08:51:48.223  6938  6938 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 08:51:48.224  6938  6938 I AndroidRuntime: Using default boot image
+12-26 08:51:48.224  6938  6938 I AndroidRuntime: Leaving lock profiling enabled
+12-26 08:51:48.280  6938  6938 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 08:51:48.288  6938  6938 D AndroidRuntime: Shutting down VM
+12-26 08:51:48.516   501   501 D NotificationService: 0|com.hakan.toplantinotu|42|null|10167: granting content://settings/system/notification_sound
+12-26 08:51:48.516   501   501 D NotificationService: 0|com.hakan.toplantinotu|42|null|10167: granting content://settings/system/notification_sound
+12-26 08:51:48.521   704   704 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|com.hakan.toplantinotu|42|null|10167
+12-26 08:51:48.521   704   704 D InterruptionStateProvider: No heads up: unimportant notification: 0|com.hakan.toplantinotu|42|null|10167
+12-26 08:51:50.516   441  6901 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.hakan.toplantinotu/6/com.hakan.toplantinotu.MainActivity/raw_traces/1798275110516721886.perfetto_trace.pb
+12-26 08:52:02.866  6984  6984 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 08:52:02.867  6984  6984 I AndroidRuntime: Using default boot image
+12-26 08:52:02.867  6984  6984 I AndroidRuntime: Leaving lock profiling enabled
+12-26 08:52:02.924  6984  6984 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 08:52:02.928  6984  6984 D AndroidRuntime: Shutting down VM
+12-26 08:52:13.500  7012  7012 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 08:52:13.501  7012  7012 I AndroidRuntime: Using default boot image
+12-26 08:52:13.501  7012  7012 I AndroidRuntime: Leaving lock profiling enabled
+12-26 08:52:13.557  7012  7012 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 08:52:23.707  7012  7012 D AndroidRuntime: Shutting down VM
+12-26 08:52:26.303  7035  7035 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 08:52:26.305  7035  7035 I AndroidRuntime: Using default boot image
+12-26 08:52:26.305  7035  7035 I AndroidRuntime: Leaving lock profiling enabled
+12-26 08:52:26.360  7035  7035 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 08:52:26.367  7035  7035 D AndroidRuntime: Shutting down VM
+12-26 08:52:26.830   501  1730 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.hakan.toplantinotu/.WizardActivity (has extras)} from uid 0
+12-26 08:52:27.057   501   540 I ActivityTaskManager: Displayed com.hakan.toplantinotu/.WizardActivity: +225ms
+12-26 08:52:28.141   501   535 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{ea3c156 u0 com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity}, surfaceController Surface(name=com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity)/@0x5e332cb
+12-26 08:52:28.143   501  1731 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{ea3c156 u0 com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity}, surfaceController Surface(name=com.hakan.toplantinotu/com.hakan.toplantinotu.WizardActivity)/@0x5e332cb
+package:com.google.android.googlequicksearchbox
+package:com.android.chrome

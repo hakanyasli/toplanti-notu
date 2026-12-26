@@ -1,0 +1,471 @@
++ P=com.hakan.toplantinotu
++ O=cikti
++ mkdir -p cikti
++ adb root
++ sleep 4
++ timeout 60 adb wait-for-device
++ adb shell wm size 1080x2400
++ adb shell wm density 420
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb install -r app/build/outputs/apk/debug/app-debug.apk
+Performing Streamed Install
+Success
++ adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'
++ adb shell am set-debug-app --persistent com.android.chrome
++ adb logcat -c
++ adb shell monkey -p com.hakan.toplantinotu -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.hakan.toplantinotu
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.hakan.toplantinotu, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.hakan.toplantinotu"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.hakan.toplantinotu"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=67ms (0ms mobile, 0ms wifi, 67ms not connected)
++ sleep 5
++ shot 00_acilis
++ adb exec-out screencap -p
++ adb shell am force-stop com.hakan.toplantinotu
++ adb shell 'mkdir -p /data/data/com.hakan.toplantinotu/shared_prefs; echo '\''<?xml version="1.0"?><map><string name="yapayzeka">CHATGPT</string></map>'\'' > /data/data/com.hakan.toplantinotu/shared_prefs/ayarlar.xml; chown -R $(stat -c %u:%g /data/data/com.hakan.toplantinotu) /data/data/com.hakan.toplantinotu/shared_prefs; restorecon -R /data/data/com.hakan.toplantinotu'
+SELinux: Loaded file_contexts
+++ seq 0 11
++ for i in $(seq 0 11)
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 0
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 617
+WaitTime: 618
+Complete
++ sleep 1
+++ printf adim%02d 0
++ shot adim00
++ adb exec-out screencap -p
++ for i in $(seq 0 11)
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 1
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 5
+Complete
++ sleep 1
+++ printf adim%02d 1
++ shot adim01
++ adb exec-out screencap -p
++ for i in $(seq 0 11)
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 2
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 5
+Complete
++ sleep 1
+++ printf adim%02d 2
++ shot adim02
++ adb exec-out screencap -p
++ for i in $(seq 0 11)
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 3
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 10
+Complete
++ sleep 1
+++ printf adim%02d 3
++ shot adim03
++ adb exec-out screencap -p
++ for i in $(seq 0 11)
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 4
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 11
+Complete
++ sleep 1
+++ printf adim%02d 4
++ shot adim04
++ adb exec-out screencap -p
++ for i in $(seq 0 11)
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 5
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 3
+Complete
++ sleep 1
+++ printf adim%02d 5
++ shot adim05
++ adb exec-out screencap -p
++ for i in $(seq 0 11)
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 6
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 4
+Complete
++ sleep 1
+++ printf adim%02d 6
++ shot adim06
++ adb exec-out screencap -p
++ for i in $(seq 0 11)
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 7
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 12
+Complete
++ sleep 1
+++ printf adim%02d 7
++ shot adim07
++ adb exec-out screencap -p
++ for i in $(seq 0 11)
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 8
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 7
+Complete
++ sleep 1
+++ printf adim%02d 8
++ shot adim08
++ adb exec-out screencap -p
++ for i in $(seq 0 11)
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 9
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 11
+Complete
++ sleep 1
+++ printf adim%02d 9
++ shot adim09
++ adb exec-out screencap -p
++ for i in $(seq 0 11)
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 10
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 10
+Complete
++ sleep 1
+++ printf adim%02d 10
++ shot adim10
++ adb exec-out screencap -p
++ for i in $(seq 0 11)
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 11
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 3
+Complete
++ sleep 1
+++ printf adim%02d 11
++ shot adim11
++ adb exec-out screencap -p
++ sleep 1
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 9
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 2
+Complete
++ sleep 1
++ tap YAPIŞTIR
++ adb shell uiautomator dump /sdcard/u.xml
++ adb shell cat /sdcard/u.xml
++ python3 - YAPIŞTIR
++ xargs -r adb shell input tap
++ sleep 2
++ shot yapistir_bos
++ adb exec-out screencap -p
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 3
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 3
+Complete
++ sleep 3
++ tap 'SİTEYİ AÇ'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb shell cat /sdcard/u.xml
++ python3 - 'SİTEYİ AÇ'
++ xargs -r adb shell input tap
++ sleep 25
++ shot site1
++ adb exec-out screencap -p
++ bar
++ olc
++ adb exec-out screencap -p
++ read W H
+++ python3 -c 'import struct;d=open('\''o.png'\'','\''rb'\'').read(24);print(*struct.unpack('\''>II'\'',d[16:24]))'
++ echo 'OLCU 640 1280'
+OLCU 640 1280
++ adb shell uiautomator dump /sdcard/u.xml
++ adb shell cat /sdcard/u.xml
+++ python3 -c $'\nimport re\nx=open(\'u.xml\',encoding=\'utf8\').read()\nm=re.search(r\'<node [^>]*rehber_dugme[^>]*>\',x)\nif m:\n    a,b,c,d=map(int,re.search(r\'bounds=.\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]\',m.group(0)).groups()); print((a+c)//2,(b+d)//2)\n'
++ xy='506 1152'
++ echo 'BAR 506 1152'
+BAR 506 1152
++ '[' -n '506 1152' ']'
++ LAST='506 1152'
++ '[' -n '506 1152' ']'
++ adb shell input tap 506 1152
++ sleep 3
++ shot site2
++ adb exec-out screencap -p
++ for k in 1 2 3 4
++ bar
++ olc
++ adb exec-out screencap -p
++ read W H
+++ python3 -c 'import struct;d=open('\''o.png'\'','\''rb'\'').read(24);print(*struct.unpack('\''>II'\'',d[16:24]))'
++ echo 'OLCU 640 1280'
+OLCU 640 1280
++ adb shell uiautomator dump /sdcard/u.xml
++ adb shell cat /sdcard/u.xml
+++ python3 -c $'\nimport re\nx=open(\'u.xml\',encoding=\'utf8\').read()\nm=re.search(r\'<node [^>]*rehber_dugme[^>]*>\',x)\nif m:\n    a,b,c,d=map(int,re.search(r\'bounds=.\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]\',m.group(0)).groups()); print((a+c)//2,(b+d)//2)\n'
++ xy='506 1152'
++ echo 'BAR 506 1152'
+BAR 506 1152
++ '[' -n '506 1152' ']'
++ LAST='506 1152'
++ '[' -n '506 1152' ']'
++ adb shell input tap 506 1152
++ sleep 2
++ for k in 1 2 3 4
++ bar
++ olc
++ adb exec-out screencap -p
++ read W H
+++ python3 -c 'import struct;d=open('\''o.png'\'','\''rb'\'').read(24);print(*struct.unpack('\''>II'\'',d[16:24]))'
++ echo 'OLCU 640 1280'
+OLCU 640 1280
++ adb shell uiautomator dump /sdcard/u.xml
++ adb shell cat /sdcard/u.xml
+++ python3 -c $'\nimport re\nx=open(\'u.xml\',encoding=\'utf8\').read()\nm=re.search(r\'<node [^>]*rehber_dugme[^>]*>\',x)\nif m:\n    a,b,c,d=map(int,re.search(r\'bounds=.\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]\',m.group(0)).groups()); print((a+c)//2,(b+d)//2)\n'
++ xy='506 1149'
++ echo 'BAR 506 1149'
+BAR 506 1149
++ '[' -n '506 1149' ']'
++ LAST='506 1149'
++ '[' -n '506 1149' ']'
++ adb shell input tap 506 1149
++ sleep 2
++ for k in 1 2 3 4
++ bar
++ olc
++ adb exec-out screencap -p
++ read W H
+++ python3 -c 'import struct;d=open('\''o.png'\'','\''rb'\'').read(24);print(*struct.unpack('\''>II'\'',d[16:24]))'
++ echo 'OLCU 640 1280'
+OLCU 640 1280
++ adb shell uiautomator dump /sdcard/u.xml
++ adb shell cat /sdcard/u.xml
+++ python3 -c $'\nimport re\nx=open(\'u.xml\',encoding=\'utf8\').read()\nm=re.search(r\'<node [^>]*rehber_dugme[^>]*>\',x)\nif m:\n    a,b,c,d=map(int,re.search(r\'bounds=.\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]\',m.group(0)).groups()); print((a+c)//2,(b+d)//2)\n'
++ xy='506 1176'
++ echo 'BAR 506 1176'
+BAR 506 1176
++ '[' -n '506 1176' ']'
++ LAST='506 1176'
++ '[' -n '506 1176' ']'
++ adb shell input tap 506 1176
++ sleep 2
++ for k in 1 2 3 4
++ bar
++ olc
++ adb exec-out screencap -p
++ read W H
+++ python3 -c 'import struct;d=open('\''o.png'\'','\''rb'\'').read(24);print(*struct.unpack('\''>II'\'',d[16:24]))'
++ echo 'OLCU 640 1280'
+OLCU 640 1280
++ adb shell uiautomator dump /sdcard/u.xml
++ adb shell cat /sdcard/u.xml
+++ python3 -c $'\nimport re\nx=open(\'u.xml\',encoding=\'utf8\').read()\nm=re.search(r\'<node [^>]*rehber_dugme[^>]*>\',x)\nif m:\n    a,b,c,d=map(int,re.search(r\'bounds=.\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]\',m.group(0)).groups()); print((a+c)//2,(b+d)//2)\n'
++ xy='506 1152'
++ echo 'BAR 506 1152'
+BAR 506 1152
++ '[' -n '506 1152' ']'
++ LAST='506 1152'
++ '[' -n '506 1152' ']'
++ adb shell input tap 506 1152
++ sleep 2
++ shot site3
++ adb exec-out screencap -p
++ bar
++ olc
++ adb exec-out screencap -p
++ read W H
+++ python3 -c 'import struct;d=open('\''o.png'\'','\''rb'\'').read(24);print(*struct.unpack('\''>II'\'',d[16:24]))'
++ echo 'OLCU 640 1280'
+OLCU 640 1280
++ adb shell uiautomator dump /sdcard/u.xml
++ adb shell cat /sdcard/u.xml
+++ python3 -c $'\nimport re\nx=open(\'u.xml\',encoding=\'utf8\').read()\nm=re.search(r\'<node [^>]*rehber_dugme[^>]*>\',x)\nif m:\n    a,b,c,d=map(int,re.search(r\'bounds=.\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]\',m.group(0)).groups()); print((a+c)//2,(b+d)//2)\n'
++ xy='456 1176'
++ echo 'BAR 456 1176'
+BAR 456 1176
++ '[' -n '456 1176' ']'
++ LAST='456 1176'
++ '[' -n '456 1176' ']'
++ adb shell input tap 456 1176
++ sleep 4
++ shot site4
++ adb exec-out screencap -p
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 10
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 0
+WaitTime: 10
+Complete
++ sleep 1
++ tap 'İZİN VER'
++ adb shell uiautomator dump /sdcard/u.xml
++ adb shell cat /sdcard/u.xml
++ python3 - 'İZİN VER'
++ xargs -r adb shell input tap
++ sleep 3
++ shot izin1
++ adb exec-out screencap -p
++ adb shell pm grant com.hakan.toplantinotu android.permission.RECORD_AUDIO
++ adb shell pm grant com.hakan.toplantinotu android.permission.POST_NOTIFICATIONS
+
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission: android.permission.POST_NOTIFICATIONS
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermissionInternal(PermissionManagerService.java:1451)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:1410)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:2287)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:249)
+	at android.os.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:98)
+	at android.os.ShellCommand.exec(ShellCommand.java:44)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:21646)
+	at android.os.Binder.shellCommand(Binder.java:929)
+	at android.os.Binder.onTransact(Binder.java:813)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4603)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4305)
+	at android.os.Binder.execTransactInternal(Binder.java:1159)
+	at android.os.Binder.execTransact(Binder.java:1123)
++ adb shell am force-stop com.hakan.toplantinotu
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 11
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 572
+WaitTime: 573
+Complete
++ sleep 2
++ tap BAŞLAYALIM
++ adb shell uiautomator dump /sdcard/u.xml
++ adb shell cat /sdcard/u.xml
++ python3 - BAŞLAYALIM
++ xargs -r adb shell input tap
++ sleep 2
++ shot bitince_anahtarsiz
++ adb exec-out screencap -p
++ adb shell am force-stop com.hakan.toplantinotu
++ adb shell 'echo '\''<?xml version="1.0"?><map><string name="yapayzeka">CHATGPT</string><string name="deepgram">0000000000000000000000000000000000000000</string><boolean name="bitti" value="true"/></map>'\'' > /data/data/com.hakan.toplantinotu/shared_prefs/ayarlar.xml'
++ adb shell am start -W -n com.hakan.toplantinotu/.MainActivity
+Starting: Intent { cmp=com.hakan.toplantinotu/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hakan.toplantinotu/.MainActivity
+TotalTime: 439
+WaitTime: 444
+Complete
++ sleep 2
++ olc
++ adb exec-out screencap -p
++ read W H
+++ python3 -c 'import struct;d=open('\''o.png'\'','\''rb'\'').read(24);print(*struct.unpack('\''>II'\'',d[16:24]))'
++ echo 'OLCU 640 1280'
+OLCU 640 1280
++ shot ana1
++ adb exec-out screencap -p
++ adb shell input tap 320 460
++ sleep 14
++ shot ana2
++ adb exec-out screencap -p
++ adb shell input tap 320 460
++ sleep 10
++ shot ana3
++ adb exec-out screencap -p
++ tap Ayarlar
++ adb shell uiautomator dump /sdcard/u.xml
+ERROR: could not get idle state.
++ adb shell cat /sdcard/u.xml
++ python3 - Ayarlar
++ xargs -r adb shell input tap
++ sleep 2
++ shot ana4
++ adb exec-out screencap -p
++ adb shell input keyevent 4
++ adb shell am start -W -n com.hakan.toplantinotu/.WizardActivity --ei adim 9
+Starting: Intent { cmp=com.hakan.toplantinotu/.WizardActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: com.hakan.toplantinotu/.WizardActivity
+TotalTime: 225
+WaitTime: 226
+Complete
++ sleep 1
++ adb shell settings put system font_scale 1.3
++ sleep 3
++ shot buyuk_yazi
++ adb exec-out screencap -p
++ adb logcat -d
++ grep -E 'AndroidRuntime|FATAL|toplantinotu'
++ tail -60
++ adb shell pm list packages
++ grep -iE 'chrome|bard|quicksearch'
++ exit 0
