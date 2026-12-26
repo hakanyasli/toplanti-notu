@@ -20,6 +20,7 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import java.io.File
 
@@ -59,7 +60,11 @@ class MainActivity : Activity() {
             finish()
             return
         }
-        setContentView(buildUi())
+        setContentView(ScrollView(this).apply {
+            setBackgroundColor(Color.parseColor("#101418"))
+            isFillViewport = true
+            addView(buildUi())
+        })
         RecordService.onFinished = { file -> runOnUiThread { onRecordingFinished(file) } }
         loadLatest()
     }
@@ -288,7 +293,7 @@ class MainActivity : Activity() {
             visibility = View.GONE
             setOnClickListener { lastAudio?.let { transcriptFile(it).delete(); process(it) } }
         }
-        root.addView(recordBtn, resources.displayMetrics.let { minOf(dp(260), (it.widthPixels * 0.62f).toInt()) }.let { LinearLayout.LayoutParams(it, it) })
+        root.addView(recordBtn, resources.displayMetrics.let { minOf(dp(260), (it.widthPixels * 0.62f).toInt(), (it.heightPixels * 0.32f).toInt()) }.let { LinearLayout.LayoutParams(it, it) })
         root.addView(timerTv, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(24) })
         root.addView(statusTv, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(12) })
         root.addView(aiBtn, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(32) })

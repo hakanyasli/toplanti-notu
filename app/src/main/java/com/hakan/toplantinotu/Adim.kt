@@ -39,7 +39,7 @@ enum class Adim(val baslik: String, val yazi: String, val bar: String = "") {
     DG_KOPYALA(
         "Uzun kodu kopyala",
         "Ekranda uzun bir kod çıkar.\nBu senin anahtarın.\n\nYanındaki iki üst üste kare işaretine bas. Kod kopyalanır.\n\n⚠️ Pencereyi kapatmadan önce kopyala. Bu kod bir daha gösterilmez.",
-        "Kodun yanındaki kopyala işaretine bas."
+        "Kopyala işaretine bas."
     ),
     YAPISTIR(
         "Şimdi yapıştır",
