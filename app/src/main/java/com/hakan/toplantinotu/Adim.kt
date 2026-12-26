@@ -4,7 +4,7 @@ package com.hakan.toplantinotu
 enum class Adim(val baslik: String, val yazi: String, val bar: String = "") {
     HOSGELDIN(
         "Merhaba! 👋",
-        "Bu uygulama toplantını dinler.\nKonuşmaları yazıya çevirir.\nSonra sana toplantı notu hazırlatır.\n\nÖnce bir kerelik kurulum yapacağız.\nYaklaşık 5 dakika sürer.\n\n💰 Para istemez.\n💳 Kart istemez."
+        "Bu uygulama toplantını dinler.\nKonuşmaları yazıya çevirir.\nSonra sana toplantı notu hazırlatır.\n\nÖnce bir kez kurulum yapacağız.\n5 dakika sürer. Para da kart da istemez."
     ),
     AI_SEC(
         "Notunu kim yazsın?",
@@ -13,7 +13,7 @@ enum class Adim(val baslik: String, val yazi: String, val bar: String = "") {
     AI_KUR("", ""),
     DG_HESAP(
         "Ücretsiz hesap aç",
-        "Konuşmanı yazıya çeviren sitenin adı Deepgram.\n\n1. Aşağıdaki SİTEYİ AÇ düğmesine bas.\n2. Sitede Google yazan kutuya bas.\n3. Gmail adresini seç.\n\nSitenin en altında ne yapacağın yazar. Yaptıkça YAPTIM'a bas.",
+        "1. Aşağıdaki SİTEYİ AÇ'a bas.\n2. Sitede Google yazan kutuya bas.\n3. Gmail adresini seç.\n\nNe yapacağın sitenin en altında da yazar. Yaptıkça oradaki YAPTIM'a bas.\n\n(Bu site konuşmanı yazıya çevirir. Adı Deepgram.)",
         "Google yazan kutuya bas. Sonra Gmail adresini seç."
     ),
     DG_SORU(

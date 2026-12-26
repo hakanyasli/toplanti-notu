@@ -20,7 +20,7 @@ import re,sys
 x=open('u.xml',encoding='utf8').read()
 for m in re.finditer(r'<node [^>]*>',x):
     n=m.group(0)
-    if re.search(r'text="[^"]*'+sys.argv[1],n):
+    if 'widget.Button' in n and re.search(r'text="[^"]*'+sys.argv[1],n):
         a,b,c,d=map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups()); print((a+c)//2,(b+d)//2); break
 P
 }
@@ -28,9 +28,17 @@ P
 adb shell am start -W -n $P/.WizardActivity --ei adim 9; sleep 1; tap "YAPIŞTIR"; sleep 2; shot yapistir_bos
 # site + rehber çubuğu
 adb shell am start -W -n $P/.WizardActivity --ei adim 3; sleep 3; tap "SİTEYİ AÇ"; sleep 25; shot site1
-tap "YAPTIM"; sleep 3; shot site2
-for k in 1 2 3 4; do tap "YAPTIM"; sleep 2; done; shot site3
-tap "KOPYALADIM"; sleep 3; shot site4
+bar(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb shell cat /sdcard/u.xml > u.xml
+ xy=$(python3 -c "
+import re
+x=open('u.xml',encoding='utf8').read()
+m=re.search(r'<node [^>]*rehber_dugme[^>]*>',x)
+if m:
+    a,b,c,d=map(int,re.search(r'bounds=.\[(\d+),(\d+)\]\[(\d+),(\d+)\]',m.group(0)).groups()); print((a+c)//2,(b+d)//2)
+"); echo "BAR $xy"; [ -n "$xy" ] && LAST="$xy"; [ -n "$LAST" ] && adb shell input tap $LAST; }
+bar; sleep 3; shot site2
+for k in 1 2 3 4; do bar; sleep 2; done; shot site3
+bar; sleep 4; shot site4
 # mikrofon
 adb shell am start -W -n $P/.WizardActivity --ei adim 10; sleep 1; tap "İZİN VER"; sleep 3; shot izin1
 adb shell pm grant $P android.permission.RECORD_AUDIO; adb shell pm grant $P android.permission.POST_NOTIFICATIONS
@@ -38,8 +46,9 @@ adb shell am force-stop $P; adb shell am start -W -n $P/.WizardActivity --ei adi
 # ana ekran: uydurma anahtarla kayıt
 adb shell am force-stop $P
 adb shell "echo '<?xml version=\"1.0\"?><map><string name=\"yapayzeka\">CHATGPT</string><string name=\"deepgram\">0000000000000000000000000000000000000000</string><boolean name=\"bitti\" value=\"true\"/></map>' > /data/data/$P/shared_prefs/ayarlar.xml"
-adb shell am start -W -n $P/.MainActivity; sleep 2; shot ana1; tap "KAYDET"; sleep 14; shot ana2; tap "DURDUR"; sleep 10; shot ana3
+adb shell am start -W -n $P/.MainActivity; sleep 2; shot ana1; adb shell input tap 540 900; sleep 14; shot ana2; adb shell input tap 540 900; sleep 10; shot ana3
 tap "Ayarlar"; sleep 2; shot ana4
+adb shell input keyevent 4; adb shell am start -W -n $P/.WizardActivity --ei adim 9; sleep 1; adb shell settings put system font_scale 1.3; sleep 3; shot buyuk_yazi
 adb logcat -d | grep -E "AndroidRuntime|FATAL|toplantinotu" | tail -60 > $O/log.txt
 adb shell pm list packages | grep -iE "chrome|bard|quicksearch" >> $O/log.txt
 exit 0

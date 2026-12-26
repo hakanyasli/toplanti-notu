@@ -288,7 +288,7 @@ class MainActivity : Activity() {
             visibility = View.GONE
             setOnClickListener { lastAudio?.let { transcriptFile(it).delete(); process(it) } }
         }
-        root.addView(recordBtn, LinearLayout.LayoutParams(dp(260), dp(260)))
+        root.addView(recordBtn, resources.displayMetrics.let { minOf(dp(260), (it.widthPixels * 0.62f).toInt()) }.let { LinearLayout.LayoutParams(it, it) })
         root.addView(timerTv, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(24) })
         root.addView(statusTv, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(12) })
         root.addView(aiBtn, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(32) })

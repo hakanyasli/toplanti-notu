@@ -69,6 +69,11 @@ class WizardActivity : Activity() {
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     private lateinit var root: LinearLayout
+    private lateinit var alt: LinearLayout
+
+    /** Düğmeler ekranın altında sabit durur, kaydırmak gerekmez. */
+    private fun altaEkle(v: android.view.View) =
+        alt.addView(v, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(10) })
 
     private fun ekle(v: android.view.View, ust: Int = 0) =
         root.addView(v, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(ust) })
@@ -81,11 +86,11 @@ class WizardActivity : Activity() {
 
     private fun dugme(t: String, renk: String, buyuk: Boolean = true, is_: () -> Unit) = Button(this).apply {
         text = t; isAllCaps = false
-        textSize = if (buyuk) 21f else 17f
+        textSize = if (buyuk) 20f else 16f
         typeface = Typeface.DEFAULT_BOLD
         setTextColor(Color.WHITE)
         background = GradientDrawable().apply { cornerRadius = dp(16).toFloat(); setColor(Color.parseColor(renk)) }
-        minHeight = dp(if (buyuk) 64 else 52)
+        minHeight = dp(if (buyuk) 58 else 48)
         setPadding(dp(12), dp(10), dp(12), dp(10))
         isEnabled = !bekliyor
         setOnClickListener { is_() }
@@ -102,18 +107,30 @@ class WizardActivity : Activity() {
 
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(22), dp(20), dp(22), dp(24))
+            setPadding(dp(20), dp(12), dp(20), dp(12))
         }
-        ekle(yazi("Adım ${a.ordinal + 1} / ${Adim.values().size}", 15f, renk = "#9FB0C0"))
+        alt = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(2), dp(20), dp(16))
+        }
+        ekle(LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(yazi("Adım ${a.ordinal + 1} / ${Adim.values().size}", 15f, renk = "#9FB0C0"), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            if (a != Adim.HOSGELDIN && !bekliyor) addView(yazi("‹ Geri", 17f, true, "#C8D4E0").apply {
+                minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(16), 0, dp(4), 0)
+                setOnClickListener { @Suppress("DEPRECATION") onBackPressed() }
+            })
+        })
         ekle(ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = Adim.values().size; progress = a.ordinal + 1
         }, 4)
 
         val baslik = if (a == Adim.AI_KUR) (if (ai!!.installed(this)) "${ai.title} telefonunda var ✅" else "${ai.title} uygulamasını kur") else a.baslik
-        ekle(yazi(baslik, 28f, true), 14)
+        ekle(yazi(baslik, 25f, true), 8)
 
         if (a != Adim.AI_SEC && a != Adim.AI_KUR) {
-            ekle(Cizim(this, a, ai), 14)
+            ekle(Cizim(this, a, ai), 10)
             if (a.sitede) ekle(yazi("Örnek çizim. Sitede renkler farklı olabilir.", 13f, renk = "#9FB0C0"), 4)
         }
 
@@ -124,7 +141,7 @@ class WizardActivity : Activity() {
             Adim.HAZIR -> "1. KAYDET'e bas, toplantını yap.\n2. DURDUR'a bas, biraz bekle.\n3. ${ai!!.title} açılınca gönder işaretine bas.\n\nNotun hazır!\n\n🙋 Kayda başlamadan önce odadaki herkese söyle ve izinlerini al."
             else -> a.yazi
         }
-        ekle(yazi(metin, 19f), 14)
+        ekle(yazi(metin, 18f), 12)
 
         mesaj?.let { (t, iyi) ->
             ekle(yazi(t, 18f, true, if (iyi) "#7CE0B8" else "#FFB4AB").apply {
@@ -134,34 +151,41 @@ class WizardActivity : Activity() {
         }
 
         when (a) {
-            Adim.HOSGELDIN -> ekle(dugme("BAŞLA", yesil) { ileri() }, 22)
+            Adim.HOSGELDIN -> altaEkle(dugme("BAŞLA", yesil) { ileri() })
             Adim.AI_SEC -> Ai.values().forEach { x ->
-                ekle(dugme("${x.title}\n${x.company}${if (x.installed(this)) " · telefonunda var ✅" else ""}", x.color) {
+                altaEkle(dugme("${x.title}\n${x.company}${if (x.installed(this)) " · telefonunda var ✅" else ""}", x.color) {
                     Prefs.setAi(this, x); ileri()
-                }, 14)
+                })
             }
             Adim.AI_KUR -> if (ai!!.installed(this)) {
-                ekle(dugme("${ai.title.uppercase()} AÇ", mavi) { ai.open(this) }, 22)
-                ekle(dugme("TAMAM, HESABIM AÇIK", yesil) { ileri() }, 12)
-            } else ekle(dugme("PLAY STORE'U AÇ", mavi) { ai.openStore(this) }, 22)
+                altaEkle(dugme("${ai.title.uppercase()} AÇ", mavi) { ai.open(this) })
+                altaEkle(dugme("TAMAM, HESABIM AÇIK", yesil) { ileri() })
+            } else altaEkle(dugme("PLAY STORE'U AÇ", mavi) { ai.openStore(this) })
             Adim.YAPISTIR -> {
-                ekle(dugme(if (bekliyor) "Bakıyorum…" else "📋 YAPIŞTIR", yesil) { yapistir() }, 22)
-                ekle(dugme("Kodu kopyalamadım, siteye dön", gri, false) { git(Adim.DG_MENU.ordinal) }, 12)
+                altaEkle(dugme(if (bekliyor) "Bakıyorum…" else "📋 YAPIŞTIR", yesil) { yapistir() })
+                altaEkle(dugme("Kodu kopyalamadım, siteye dön", gri, false) { git(Adim.DG_MENU.ordinal) })
             }
-            Adim.MIKROFON -> ekle(dugme(if (izinReddedildi) "AYARLARI AÇ" else "İZİN VER", yesil) { izin() }, 22)
-            Adim.HAZIR -> ekle(dugme("BAŞLAYALIM", yesil) { Prefs.setDone(this, true); anaEkran() }, 22)
+            Adim.MIKROFON -> altaEkle(dugme(if (izinReddedildi) "AYARLARI AÇ" else "İZİN VER", yesil) { izin() })
+            Adim.HAZIR -> altaEkle(dugme("BAŞLAYALIM", yesil) { Prefs.setDone(this, true); anaEkran() })
             else -> {
-                ekle(dugme("🌐 SİTEYİ AÇ", mavi) { Rehber.ac(this, a) }, 22)
-                ekle(dugme("YAPTIM, SONRAKİ", yesil) { ileri() }, 12)
+                altaEkle(dugme("🌐 SİTEYİ AÇ", mavi) { Rehber.ac(this, a) })
+                altaEkle(dugme("YAPTIM, SONRAKİ", yesil) { ileri() })
             }
         }
-        if (a != Adim.HOSGELDIN && !bekliyor) ekle(dugme("Geri", gri, false) { onBackPressed() }, 12)
 
-        setContentView(ScrollView(this).apply {
-            setBackgroundColor(Color.parseColor("#101418"))
-            isFillViewport = true
+        val kaydir = ScrollView(this).apply {
+            isScrollbarFadingEnabled = false
+            isVerticalFadingEdgeEnabled = true
+            setFadingEdgeLength(dp(24))
             addView(root)
+        }
+        setContentView(LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Color.parseColor("#101418"))
+            addView(kaydir, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+            addView(alt, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         })
+        if (mesaj != null) kaydir.post { kaydir.fullScroll(android.view.View.FOCUS_DOWN) }
     }
 
     // ---------- Anahtar ----------

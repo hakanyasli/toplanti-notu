@@ -10,7 +10,7 @@ import android.view.View
 
 /** Adım resimleri. Sitenin temsili çizimi: basılacak yer kırmızı çerçeve ve parmakla gösterilir. */
 class Cizim(ctx: Context, private val adim: Adim, private val ai: Ai?) : View(ctx) {
-    private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG).apply { hinting = Paint.HINTING_OFF }
     private val ink = Color.parseColor("#1C2430")
     private val soft = Color.parseColor("#D5DBE3")
     private val mid = Color.parseColor("#5B6675")
