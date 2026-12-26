@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -24,7 +25,7 @@ import java.io.File
  * Sadeleştirilmiş akış:
  * Uygulamayı aç -> kayıt kendiliğinden başlar -> DURDUR -> Deepgram metni çıkarır
  * -> Claude uygulaması talimat + metinle açılır -> sen sadece gönder'e basarsın.
- * Not yalnızca hakan.yasli@gmail.com adresine gider.
+ * Not yalnızca kurulumda girilen adrese gider.
  */
 class MainActivity : Activity() {
 
@@ -51,6 +52,11 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!Prefs.ready(this)) {
+            startActivity(Intent(this, SetupActivity::class.java))
+            finish()
+            return
+        }
         setContentView(buildUi())
         RecordService.onFinished = { file -> runOnUiThread { onRecordingFinished(file) } }
         loadLatest()
@@ -80,10 +86,11 @@ class MainActivity : Activity() {
     // ---------- Kayıt ----------
 
     private fun startRecording() {
-        val needed = listOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.POST_NOTIFICATIONS)
-            .filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
-        if (needed.isNotEmpty()) {
-            requestPermissions(needed.toTypedArray(), 7)
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            // Bildirim izni yalnızca Android 13+ sürümlerinde var ve kayıt için şart değil.
+            val ask = mutableListOf(Manifest.permission.RECORD_AUDIO)
+            if (Build.VERSION.SDK_INT >= 33) ask.add(Manifest.permission.POST_NOTIFICATIONS)
+            requestPermissions(ask.toTypedArray(), 7)
             return
         }
         startForegroundService(Intent(this, RecordService::class.java).setAction(RecordService.ACTION_START))
@@ -137,7 +144,7 @@ class MainActivity : Activity() {
             try {
                 val tFile = transcriptFile(audio)
                 val transcript = if (tFile.exists()) tFile.readText()
-                else Api.transcribe(audio).also { tFile.writeText(it) }
+                else Api.transcribe(audio, Prefs.key(this)).also { tFile.writeText(it) }
                 if (transcript.isBlank()) throw RuntimeException("Kayıtta konuşma bulunamadı.")
                 runOnUiThread {
                     lastTranscript = transcript
@@ -160,7 +167,7 @@ class MainActivity : Activity() {
     private fun shareToClaude() {
         val audio = lastAudio ?: return
         if (lastTranscript.isBlank()) return
-        val me = BuildConfig.MY_EMAIL
+        val me = Prefs.email(this)
         val date = dateLabel(audio)
         val text = """
             |Aşağıda bir toplantı kaydının yazıya dökülmüş metni var (tarih: $date). Lütfen:
@@ -260,6 +267,10 @@ class MainActivity : Activity() {
         root.addView(statusTv, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(12) })
         root.addView(claudeBtn, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(32) })
         root.addView(retryBtn, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        root.addView(Button(this).apply {
+            text = "⚙️ Ayarlar"
+            setOnClickListener { startActivity(Intent(this@MainActivity, SetupActivity::class.java)) }
+        }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         handler.post { refreshUi() }
         return root
     }
