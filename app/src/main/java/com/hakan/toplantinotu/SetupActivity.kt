@@ -32,20 +32,16 @@ class SetupActivity : Activity() {
             inputType = InputType.TYPE_CLASS_TEXT or type
             setTextColor(Color.WHITE)
         }
-        val emailEt = field(Prefs.email(this), InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS)
         val keyEt = field(Prefs.key(this), InputType.TYPE_TEXT_VARIATION_PASSWORD)
         val error = label("", 16f).apply { setTextColor(Color.parseColor("#FF8A80")) }
         val save = Button(this).apply {
             text = "Kaydet"
             setOnClickListener {
-                val email = emailEt.text.toString().trim()
                 val key = keyEt.text.toString().filterNot { it.isWhitespace() }
-                if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                    error.text = "E-posta adresini kontrol et."
-                } else if (key.length < 20 || !key.all { it.code in 33..126 }) {
+                if (key.length < 20 || !key.all { it.code in 33..126 }) {
                     error.text = "Anahtarı eksiksiz yapıştır."
                 } else {
-                    Prefs.save(this@SetupActivity, email, key)
+                    Prefs.save(this@SetupActivity, key)
                     startActivity(
                         Intent(this@SetupActivity, MainActivity::class.java)
                             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
@@ -57,7 +53,6 @@ class SetupActivity : Activity() {
         }
         listOf(
             label("Tek seferlik kurulum", 26f),
-            label("Notların gideceği e-posta", 16f), emailEt,
             label("Deepgram anahtarı", 16f), keyEt, error, save
         ).forEach { root.addView(it, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)) }
         setContentView(ScrollView(this).apply {

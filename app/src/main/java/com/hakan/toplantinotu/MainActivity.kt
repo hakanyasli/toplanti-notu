@@ -3,6 +3,8 @@ package com.hakan.toplantinotu
 import android.Manifest
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -24,8 +26,8 @@ import java.io.File
 /**
  * Sadeleştirilmiş akış:
  * Uygulamayı aç -> kayıt kendiliğinden başlar -> DURDUR -> Deepgram metni çıkarır
- * -> Claude uygulaması talimat + metinle açılır -> sen sadece gönder'e basarsın.
- * Not yalnızca kurulumda girilen adrese gider.
+ * -> ChatGPT uygulaması talimat + metinle açılır -> sen sadece gönder'e basarsın.
+ * Not ChatGPT sohbetinde görünür; metin ayrıca panoya kopyalanır.
  */
 class MainActivity : Activity() {
 
@@ -37,7 +39,7 @@ class MainActivity : Activity() {
     private lateinit var recordBtn: Button
     private lateinit var timerTv: TextView
     private lateinit var statusTv: TextView
-    private lateinit var claudeBtn: Button
+    private lateinit var chatGptBtn: Button
     private lateinit var retryBtn: Button
 
     private val handler = Handler(Looper.getMainLooper())
@@ -94,7 +96,7 @@ class MainActivity : Activity() {
             return
         }
         startForegroundService(Intent(this, RecordService::class.java).setAction(RecordService.ACTION_START))
-        claudeBtn.visibility = View.GONE
+        chatGptBtn.visibility = View.GONE
         retryBtn.visibility = View.GONE
         statusTv.text = "Kayıt sürüyor 🎙️\nEkranı kilitleyebilirsin."
         handler.postDelayed({ refreshUi() }, 300)
@@ -138,7 +140,7 @@ class MainActivity : Activity() {
         processing = true
         lastAudio = audio
         retryBtn.visibility = View.GONE
-        claudeBtn.visibility = View.GONE
+        chatGptBtn.visibility = View.GONE
         statusTv.text = "Yazıya dökülüyor… ⏳"
         Thread {
             try {
@@ -148,9 +150,9 @@ class MainActivity : Activity() {
                 if (transcript.isBlank()) throw RuntimeException("Kayıtta konuşma bulunamadı.")
                 runOnUiThread {
                     lastTranscript = transcript
-                    claudeBtn.visibility = View.VISIBLE
-                    statusTv.text = "Metin hazır ✅\nClaude açılıyor, sadece gönder'e bas."
-                    if (resumed) shareToClaude()
+                    chatGptBtn.visibility = View.VISIBLE
+                    statusTv.text = "Metin hazır ✅\nChatGPT açılıyor, sadece gönder'e bas."
+                    if (resumed) shareToChatGpt()
                 }
             } catch (e: Exception) {
                 runOnUiThread {
@@ -163,17 +165,15 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    /** Metni hazır talimatla Claude uygulamasına verir (Pro aboneliği kullanılır). */
-    private fun shareToClaude() {
+    /** Metni hazır talimatla ChatGPT uygulamasına verir. */
+    private fun shareToChatGpt() {
         val audio = lastAudio ?: return
         if (lastTranscript.isBlank()) return
-        val me = Prefs.email(this)
         val date = dateLabel(audio)
         val text = """
             |Aşağıda bir toplantı kaydının yazıya dökülmüş metni var (tarih: $date). Lütfen:
             |1. Türkçe toplantı notuna çevir: Konu, Katılımcılar, Özet, Alınan kararlar, Yapılacaklar (kim / ne / ne zaman), Açık sorular. Metinde olmayanı uydurma, küfür ve dolgu sözlerini alma. "Speaker 0/1" yerine metinden anlaşılan isimleri kullan.
-            |2. Notu onay sormadan Gmail ile $me adresine gönder. Konu satırı: "Toplantı notu — <konu> ($date)". Gövde düz metin olsun, tam metni ekleme.
-            |3. Notu bu sohbette de göster.
+            |2. Notu bu sohbette göster; kopyalayıp paylaşabileceğim düz metin olsun, tam metni ekleme.
             |
             |TAM METİN:
             |$lastTranscript
@@ -181,8 +181,11 @@ class MainActivity : Activity() {
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, text)
-            setPackage("com.anthropic.claude")
+            setPackage("com.openai.chatgpt")
         }
+        // Yedek: ChatGPT metni kutuya koymazsa elle yapıştırılabilir.
+        getSystemService(ClipboardManager::class.java)
+            .setPrimaryClip(ClipData.newPlainText("Toplantı metni", text))
         try {
             startActivity(intent)
         } catch (e: ActivityNotFoundException) {
@@ -199,7 +202,7 @@ class MainActivity : Activity() {
         val t = transcriptFile(latest)
         if (t.exists()) {
             lastTranscript = t.readText()
-            claudeBtn.visibility = View.VISIBLE
+            chatGptBtn.visibility = View.VISIBLE
             if (showStatus) statusTv.text = "Son toplantı: ${dateLabel(latest)}"
         } else {
             retryBtn.visibility = View.VISIBLE
@@ -252,10 +255,10 @@ class MainActivity : Activity() {
             setTextColor(Color.parseColor("#CFD8DC"))
             gravity = Gravity.CENTER
         }
-        claudeBtn = Button(this).apply {
-            text = "💬 Son toplantıyı tekrar Claude'a gönder"
+        chatGptBtn = Button(this).apply {
+            text = "💬 Son toplantıyı tekrar ChatGPT'ye gönder"
             visibility = View.GONE
-            setOnClickListener { shareToClaude() }
+            setOnClickListener { shareToChatGpt() }
         }
         retryBtn = Button(this).apply {
             text = "🔁 Tekrar yazıya dök"
@@ -265,7 +268,7 @@ class MainActivity : Activity() {
         root.addView(recordBtn, LinearLayout.LayoutParams(dp(260), dp(260)))
         root.addView(timerTv, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(24) })
         root.addView(statusTv, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(12) })
-        root.addView(claudeBtn, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(32) })
+        root.addView(chatGptBtn, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(32) })
         root.addView(retryBtn, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         root.addView(Button(this).apply {
             text = "⚙️ Ayarlar"
