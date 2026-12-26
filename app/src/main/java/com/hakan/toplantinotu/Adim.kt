@@ -19,7 +19,7 @@ enum class Adim(val baslik: String, val yazi: String, val bar: String = "") {
     DG_SORU(
         "Soru sorarsa geç",
         "Site sana İngilizce sorular sorabilir.\n\nNe seçtiğin önemli değil. Herhangi birine bas ve devam et.\n\nSoru sormazsa YAPTIM'a bas.\n\n🚫 Kart bilgisi isterse GİRME.",
-        "Soru sorarsa rastgele birini seç, geç. Kart bilgisi GİRME. Soru yoksa YAPTIM'a bas."
+        "Soru sorarsa birini seç, geç. Kart bilgisi GİRME."
     ),
     DG_MENU(
         "API Keys yazısını bul",
@@ -39,7 +39,7 @@ enum class Adim(val baslik: String, val yazi: String, val bar: String = "") {
     DG_KOPYALA(
         "Uzun kodu kopyala",
         "Ekranda uzun bir kod çıkar.\nBu senin anahtarın.\n\nYanındaki iki üst üste kare işaretine bas. Kod kopyalanır.\n\n⚠️ Pencereyi kapatmadan önce kopyala. Bu kod bir daha gösterilmez.",
-        "Uzun kodun yanındaki kopyala işaretine bas. Pencereyi kopyalamadan KAPATMA."
+        "Kodun yanındaki kopyala işaretine bas."
     ),
     YAPISTIR(
         "Şimdi yapıştır",
